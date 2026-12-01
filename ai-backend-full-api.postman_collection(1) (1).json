@@ -1,0 +1,113 @@
+{
+  "info": {
+    "name": "AI-Powered LMS - Full API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        { "name": "Register", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"fullName\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"trainee\"\n}"}, "url": {"raw":"http://localhost:9090/api/auth/register","protocol":"http","host":["localhost"],"port":"9090","path":["api","auth","register"]} } },
+        { "name": "Login", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"}, "url": {"raw":"http://localhost:9090/api/auth/login","protocol":"http","host":["localhost"],"port":"9090","path":["api","auth","login"]} } }
+      ]
+    },
+    {
+      "name": "AI Mentor Chat",
+      "item": [
+        { "name": "Chat", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "body": {"mode":"raw","raw":"{\n  \"message\": \"Hello!\"\n}"}, "url": {"raw":"http://localhost:9090/api/chat","protocol":"http","host":["localhost"],"port":"9090","path":["api","chat"]} } }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        { "name": "List All", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/courses","protocol":"http","host":["localhost"],"port":"9090","path":["api","courses"]} } },
+        { "name": "Get One", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/courses/PASTE_ID","protocol":"http","host":["localhost"],"port":"9090","path":["api","courses","PASTE_ID"]} } },
+        { "name": "Recommended", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/courses/recommended","protocol":"http","host":["localhost"],"port":"9090","path":["api","courses","recommended"]} } },
+        { "name": "Create", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "body": {"mode":"raw","raw":"{\n  \"title\": \"Full Stack Dev\",\n  \"category\": \"Frontend\",\n  \"description\": \"Learn React, Node, MongoDB\",\n  \"level\": \"Beginner\",\n  \"durationWeeks\": 12\n}"}, "url": {"raw":"http://localhost:9090/api/courses","protocol":"http","host":["localhost"],"port":"9090","path":["api","courses"]} } },
+        { "name": "Update", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "body": {"mode":"raw","raw":"{\n  \"title\": \"Full Stack Dev (Updated)\",\n  \"category\": \"Frontend\",\n  \"description\": \"Updated description\",\n  \"level\": \"Intermediate\",\n  \"durationWeeks\": 14\n}"}, "url": {"raw":"http://localhost:9090/api/courses/PASTE_ID","protocol":"http","host":["localhost"],"port":"9090","path":["api","courses","PASTE_ID"]} } },
+        { "name": "Delete", "request": { "method": "DELETE", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/courses/PASTE_ID","protocol":"http","host":["localhost"],"port":"9090","path":["api","courses","PASTE_ID"]} } }
+      ]
+    },
+    {
+      "name": "Enrollments (Progress)",
+      "item": [
+        { "name": "My Progress", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/enrollments/me","protocol":"http","host":["localhost"],"port":"9090","path":["api","enrollments","me"]} } },
+        { "name": "All (Admin Table)", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/enrollments","protocol":"http","host":["localhost"],"port":"9090","path":["api","enrollments"]} } },
+        { "name": "By User (Trainee Detail)", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/enrollments/user/PASTE_USER_ID","protocol":"http","host":["localhost"],"port":"9090","path":["api","enrollments","user","PASTE_USER_ID"]} } },
+        { "name": "Enroll in Course", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "body": {"mode":"raw","raw":"{\n  \"courseId\": \"PASTE_COURSE_ID\",\n  \"courseName\": \"Full Stack Dev\"\n}"}, "url": {"raw":"http://localhost:9090/api/enrollments","protocol":"http","host":["localhost"],"port":"9090","path":["api","enrollments"]} } },
+        { "name": "Update Progress", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "body": {"mode":"raw","raw":"{\n  \"progress\": 45,\n  \"score\": 70,\n  \"readiness\": 60,\n  \"certStatus\": \"In Progress\",\n  \"status\": \"On Track\"\n}"}, "url": {"raw":"http://localhost:9090/api/enrollments/PASTE_ID","protocol":"http","host":["localhost"],"port":"9090","path":["api","enrollments","PASTE_ID"]} } }
+      ]
+    },
+    {
+      "name": "Assessments",
+      "item": [
+        { "name": "Submit", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "body": {"mode":"raw","raw":"{\n  \"answers\": [0,1,2],\n  \"score\": 82\n}"}, "url": {"raw":"http://localhost:9090/api/assessments/submit","protocol":"http","host":["localhost"],"port":"9090","path":["api","assessments","submit"]} } },
+        { "name": "My Results", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/assessments/results","protocol":"http","host":["localhost"],"port":"9090","path":["api","assessments","results"]} } }
+      ]
+    },
+    {
+      "name": "Learning Modules",
+      "item": [
+        { "name": "List by Course", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/modules?courseId=PASTE_COURSE_ID","protocol":"http","host":["localhost"],"port":"9090","path":["api","modules"],"query":[{"key":"courseId","value":"PASTE_COURSE_ID"}]} } },
+        { "name": "Get One", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/modules/PASTE_ID","protocol":"http","host":["localhost"],"port":"9090","path":["api","modules","PASTE_ID"]} } },
+        { "name": "Create", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "body": {"mode":"raw","raw":"{\n  \"courseId\": \"PASTE_COURSE_ID\",\n  \"title\": \"Intro to SQL\",\n  \"content\": \"Lesson notes here...\",\n  \"quizQuestion\": \"What does SQL stand for?\",\n  \"quizOptions\": [\"Structured Query Language\", \"Simple Query Logic\", \"Stored Query List\"],\n  \"quizCorrectIndex\": 0\n}"}, "url": {"raw":"http://localhost:9090/api/modules","protocol":"http","host":["localhost"],"port":"9090","path":["api","modules"]} } },
+        { "name": "Submit Quiz Answer", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "body": {"mode":"raw","raw":"{\n  \"selectedIndex\": 0\n}"}, "url": {"raw":"http://localhost:9090/api/modules/PASTE_ID/quiz","protocol":"http","host":["localhost"],"port":"9090","path":["api","modules","PASTE_ID","quiz"]} } }
+      ]
+    },
+    {
+      "name": "Career Roadmap",
+      "item": [
+        { "name": "Get Mine", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/roadmap","protocol":"http","host":["localhost"],"port":"9090","path":["api","roadmap"]} } },
+        { "name": "Set Goal", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "body": {"mode":"raw","raw":"{\n  \"goal\": \"Full Stack Developer\"\n}"}, "url": {"raw":"http://localhost:9090/api/roadmap","protocol":"http","host":["localhost"],"port":"9090","path":["api","roadmap"]} } }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        { "name": "Competency Radar", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/analytics/competency","protocol":"http","host":["localhost"],"port":"9090","path":["api","analytics","competency"]} } },
+        { "name": "Industry Benchmark", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/analytics/benchmark","protocol":"http","host":["localhost"],"port":"9090","path":["api","analytics","benchmark"]} } }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        { "name": "My Reports", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/reports","protocol":"http","host":["localhost"],"port":"9090","path":["api","reports"]} } },
+        { "name": "Generate", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "body": {"mode":"raw","raw":"{\n  \"title\": \"Monthly Progress Report\",\n  \"summary\": \"Completed 3 modules this month.\"\n}"}, "url": {"raw":"http://localhost:9090/api/reports","protocol":"http","host":["localhost"],"port":"9090","path":["api","reports"]} } }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        { "name": "My Notifications", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/notifications","protocol":"http","host":["localhost"],"port":"9090","path":["api","notifications"]} } },
+        { "name": "Mark Read", "request": { "method": "PUT", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/notifications/PASTE_ID/read","protocol":"http","host":["localhost"],"port":"9090","path":["api","notifications","PASTE_ID","read"]} } }
+      ]
+    },
+    {
+      "name": "Certifications",
+      "item": [
+        { "name": "My Certifications", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/certifications","protocol":"http","host":["localhost"],"port":"9090","path":["api","certifications"]} } },
+        { "name": "Mark Complete", "request": { "method": "PUT", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/certifications/PASTE_ID/complete","protocol":"http","host":["localhost"],"port":"9090","path":["api","certifications","PASTE_ID","complete"]} } }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        { "name": "Get Mine", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/profile","protocol":"http","host":["localhost"],"port":"9090","path":["api","profile"]} } },
+        { "name": "Update", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "body": {"mode":"raw","raw":"{\n  \"fullName\": \"New Name\"\n}"}, "url": {"raw":"http://localhost:9090/api/profile","protocol":"http","host":["localhost"],"port":"9090","path":["api","profile"]} } }
+      ]
+    },
+    {
+      "name": "Weak Topics",
+      "item": [
+        { "name": "My Weak Topics", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "url": {"raw":"http://localhost:9090/api/weak-topics","protocol":"http","host":["localhost"],"port":"9090","path":["api","weak-topics"]} } },
+        { "name": "Add", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer PASTE_TOKEN_HERE"}], "body": {"mode":"raw","raw":"{\n  \"topic\": \"SQL Joins\",\n  \"score\": 42\n}"}, "url": {"raw":"http://localhost:9090/api/weak-topics","protocol":"http","host":["localhost"],"port":"9090","path":["api","weak-topics"]} } }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "header": [], "url": {"raw":"http://localhost:9090/api/health","protocol":"http","host":["localhost"],"port":"9090","path":["api","health"]} } }
+      ]
+    }
+  ]
+}
